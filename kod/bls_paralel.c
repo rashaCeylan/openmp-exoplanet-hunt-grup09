@@ -30,6 +30,10 @@
 #define YONTEM_ADI "paralel"
 #endif
 
+#ifndef CHUNK_IC
+#define CHUNK_IC 32
+#endif
+
 /* ------------------------------------------------------------------ veri yapıları */
 typedef struct {
     int64_t tic;
@@ -273,10 +277,17 @@ static void yildiz_ara(const Yildiz *y, const Ayar *a, Aday *c)
      * özel olmalı (paralel bölgenin içinde ayırın). sr[k] her k için bağımsızdır. */
     Tampon tb = { malloc((size_t)(nbmax + kmax + 2) * sizeof(double)),
                   malloc((size_t)(nbmax + kmax + 2) * sizeof(double)) };
-    for (int k = 0; k < nf; k++) {
-        double P = 1.0 / (fmin * exp(k * lnadim));
-        int j, d; double s, r;
-        sr[k] = sqrt(bls_periyot(tt, x, m, P, a, &tb, &j, &d, &s, &r));
+    #pragma omp parallel 
+    {
+        Tampon tbt = { malloc((size_t)(nbmax + kmax + 2) * sizeof(double)),
+                       malloc((size_t)(nbmax + kmax + 2) * sizeof(double)) };
+        #pragma omp for schedule(dynamic, CHUNK_IC)
+        for (int k = 0; k < nf; k++) {
+            double P = 1.0 / (fmin * exp(k * lnadim));
+            int j, d; double s, r;
+            sr[k] = sqrt(bls_periyot(tt, x, m, P, a, &tbt, &j, &d, &s, &r));
+        }
+        free(tbt.S); free(tbt.C);
     }
 
     /* Spektrum düzeltme: SR(P) uzun periyotlara doğru yükselir (daha çok faz denemesi, daha az
