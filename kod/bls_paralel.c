@@ -355,8 +355,9 @@ static void yildiz_ara(const Yildiz *y, const Ayar *a, Aday *c)
 /* ------------------------------------------------------------------ tüm paket */
 typedef struct { const Yildiz *y; int m; const Ayar *a; Aday *c; } Is;
 
-static void hepsini_isle_taskloop(Is *is);
-static void hepsini_isle(void *arg)
+static void hepsini_isle_taskloop(void *arg);
+/* Z1 stratejisi (dış parallel for). Kullanılmıyor; Tablo 6 karşılaştırması için tutuluyor. */
+__attribute__((unused)) static void hepsini_isle(void *arg) 
 {
     Is *is = arg;
     /* TODO(OpenMP) [dış paralellik]: yıldız döngüsü. Yıldızların nokta sayısı 1.000 ile 55.000
@@ -488,10 +489,10 @@ int main(int argc, char **argv)
 
 
 /* ------------------------------------------------------------------ taskloop stratejisi (Z4 Kazanan) */
-static void hepsini_isle_taskloop(Is *is)
+static void hepsini_isle_taskloop(void *arg)
 {
+    Is *is = arg;
     const int n_yildiz = is->m;
-
     #pragma omp parallel
     {
         #pragma omp single
