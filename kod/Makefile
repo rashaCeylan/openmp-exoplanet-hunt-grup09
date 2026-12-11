@@ -13,7 +13,7 @@ bls_seri: bls_seri.c $(BENCH)/bench.h
 # Paralel sürüm. Yöntem adı bench.h kaydının "yontem" sütununa yazılır:
 #   make -B bls_paralel YONTEM=dis_dinamik
 # -B: yalnızca YONTEM değiştiğinde de yeniden derlemeyi zorlar.
-YONTEM ?= paralel
+YONTEM ?= taskloop
 bls_paralel: bls_paralel.c $(BENCH)/bench.h
 	$(CC) $(CFLAGS) -I$(BENCH) -DYONTEM_ADI=\"$(YONTEM)\" -o $@ $< -lm
 
