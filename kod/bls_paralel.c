@@ -355,6 +355,7 @@ static void yildiz_ara(const Yildiz *y, const Ayar *a, Aday *c)
 /* ------------------------------------------------------------------ tüm paket */
 typedef struct { const Yildiz *y; int m; const Ayar *a; Aday *c; } Is;
 
+static void hepsini_isle_taskloop(Is *is);
 static void hepsini_isle(void *arg)
 {
     Is *is = arg;
@@ -463,10 +464,10 @@ int main(int argc, char **argv)
     Is is = { y, m, &a, c };
     double sure;
     if (olc) {
-        sure = bench_olc(hepsini_isle, &is);
+        sure = bench_olc(hepsini_isle_taskloop, &is);
     } else {
         double t0 = omp_get_wtime();
-        hepsini_isle(&is);
+        hepsini_isle_taskloop(&is);
         sure = omp_get_wtime() - t0;
     }
     csv_yaz(cikis, c, m);
@@ -481,4 +482,22 @@ int main(int argc, char **argv)
     for (int k = 0; k < m; k++) { free(y[k].t); free(y[k].f); }
     free(y); free(c);
     return dogru ? 0 : 2;
+}
+
+
+/* ------------------------------------------------------------------ taskloop stratejisi (Z4 Kazanan) */
+static void hepsini_isle_taskloop(Is *is)
+{
+    const int n_yildiz = is->m;
+
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            #pragma omp taskloop grainsize(1)
+            for (int i = 0; i < n_yildiz; i++) {
+                yildiz_ara(&is->y[i], is->a, &is->c[i]);
+            }
+        }
+    }
 }
