@@ -462,6 +462,8 @@ int main(int argc, char **argv)
 
     Aday *c = calloc(m, sizeof *c);
     Is is = { y, m, &a, c };
+    /* Nested parallelism için (G3 tek yıldız için kritik) */
+    omp_set_max_active_levels(2);
     double sure;
     if (olc) {
         sure = bench_olc(hepsini_isle_taskloop, &is);
