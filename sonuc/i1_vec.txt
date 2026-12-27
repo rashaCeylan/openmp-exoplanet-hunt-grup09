@@ -1,0 +1,19 @@
+bls_paralel.c:262:15: missed: not vectorized: unsupported use in stmt.
+bls_paralel.c:290:23: missed: couldn't vectorize loop
+bls_paralel.c:290:23: missed: not vectorized: no vectype for stmt: _16 = *_15;
+bls_paralel.c:302:27: missed: couldn't vectorize loop
+bls_paralel.c:312:23: optimized: loop vectorized using 16 byte vectors
+bls_paralel.c:312:23: optimized: loop vectorized using 32 byte vectors
+bls_paralel.c:313:23: missed: couldn't vectorize loop
+bls_paralel.c:313:49: missed: not vectorized: no vectype for stmt: _65 = *_64;
+bls_paralel.c:319:13: missed: couldn't vectorize loop
+bls_paralel.c:319:13: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+bls_paralel.c:327:17: optimized: loop vectorized using 16 byte vectors
+bls_paralel.c:327:17: optimized: loop vectorized using 32 byte vectors
+bls_paralel.c:329:28: optimized: loop vectorized using 32 byte vectors
+bls_paralel.c:338:29: missed: couldn't vectorize loop
+bls_paralel.c:338:29: missed: not vectorized: control flow in loop.
+bls_paralel.c:355:36: missed: couldn't vectorize loop
+bls_paralel.c:355:36: missed: not vectorized: control flow in loop.
+bls_paralel.c:356:32: missed: couldn't vectorize loop
+bls_paralel.c:356:32: missed: not vectorized: control flow in loop.
