@@ -1,0 +1,8 @@
+bls_paralel.c:288:5: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]
+bls_paralel.c:302:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+bls_paralel.c:312:5: remark: vectorized loop (vectorization width: 4, interleaved count: 2) [-Rpass=loop-vectorize]
+bls_paralel.c:313:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+bls_paralel.c:327:9: remark: loop not vectorized (Force=true) [-Rpass-missed=loop-vectorize]
+bls_paralel.c:327:9: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+bls_paralel.c:338:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+bls_paralel.c:356:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]

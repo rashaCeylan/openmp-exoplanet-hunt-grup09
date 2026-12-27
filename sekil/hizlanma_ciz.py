@@ -74,7 +74,7 @@ def main():
             ax.plot(ps, ss, marker=isaret, linestyle=cizgi, label=etiket)
             pmax = max(pmax, max(ps))
             print(f"{g:12s} {y:18s} " + "  ".join(f"p={p}:S={s:.2f}" for p, s in nokta))
-        ax.plot([1, pmax], [1, pmax], color="gray", linewidth=0.8, label="ideal (S = p)")
+        ax.plot(range(1, pmax + 1), range(1, pmax + 1), color="gray", linewidth=0.8, label="ideal (S = p)")
         if a.pfiz:
             ax.axvline(a.pfiz, color="gray", linestyle="--", linewidth=0.8)
             ax.text(a.pfiz, 1, " P_fiz", color="gray", fontsize=8, va="bottom")

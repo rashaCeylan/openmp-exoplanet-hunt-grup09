@@ -1,0 +1,4 @@
+./grup09.lcb: 718 yıldız, toplam 11196902 nokta, en az 14903, en çok 16536
+./grup09.lcb: 718 yıldız, 11196902 nokta, p = 6
+referansla karşılaştırma: 718/718 yıldız uyumlu
+süre: 84.373 s  (8.51 yıldız/s)

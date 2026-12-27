@@ -3,6 +3,8 @@
 #
 #   cd kod && bash sunucu_olcum.sh
 #
+# Çıktılar sonuc/sunucu/ klasörüne yazılır (aşağıdaki "sonuc/" yolları bu klasörü gösterir).
+#
 # Önce gcc ile tüm adımlar, ardından (kuruluysa) clang ile tablo ölçümleri alınır.
 # Tek derleyici için: CC=gcc bash sunucu_olcum.sh  ya da  CC=clang bash sunucu_olcum.sh
 #
@@ -17,7 +19,7 @@
 #   2. seri ölçüm, G1-G3 (her biri bir kez)  -> sonuc/olcumler.csv            (Tablo 2)
 #   3. p = P_fiz: tüm stratejiler, G1-G3     -> sonuc/olcumler.csv            (Tablo 3, 4, 6)
 #   4. gerçek dilim grup09.lcb (varsa, 1 kez) -> sonuc/adaylar_grup09_s61.csv  (Tablo 8)
-#      (bu dosya depoda zaten varsa -> sonuc/adaylar_grup09_s61_sunucu.csv, süre: dilim_ozet.txt)
+#      (süre: dilim_ozet.txt; depodaki sonuc/adaylar_grup09_s61.csv ile karşılaştırılır)
 #   5. diğer p değerleri, Tablo 2 stratejileri                                (Tablo 2, 5)
 #   6. D kümesi ve sınıf provası süreleri (seri referansla karşılaştırılır)   (Tablo 7, 8)
 #      --onbin 10 sonucu değiştirdiği için referanssızdır -> sonuc/onbin_olcumler.csv
@@ -43,7 +45,8 @@
 #   CC             verilirse yalnız o derleyici (varsayılan: gcc, sonra clang)
 #   VERI           grup09.lcb ve toi.csv'nin klasörü (varsayılan: kod/)
 #   VERISIZ=1      gerçek veri olmadan da çalış (4. adım atlanır)
-#   SONUC          çıktı klasörü (varsayılan ../sonuc)
+#   SONUC          çıktı klasörü (varsayılan ../sonuc/sunucu; sonuc/ içindeki dosyalar kişisel
+#                  bilgisayarda SONUC=../sonuc ile alınmıştır)
 #   ATLA_I5=1      İ5 adımını atla
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -52,7 +55,7 @@ TEK_DERLEYICI=${CC:-}          # boşsa gcc bittikten sonra clang da çalıştı
 CC=${CC:-gcc}
 VERI=${VERI:-.}
 GIRDILER=${GIRDILER:-"G1-ffi G2-karisik G3-uzun"}
-SONUC=${SONUC:-../sonuc}
+SONUC=${SONUC:-../sonuc/sunucu}
 mkdir -p "$SONUC"
 SONUC=$(cd "$SONUC" && pwd)
 # gcc -> olcumler.csv; başka derleyici -> olcumler_<derleyici>.csv
@@ -173,10 +176,11 @@ for g in $GIRDILER; do
 done
 
 # ------------------------------------------------------------------ 4. gerçek dilim (bir kez)
-# Depodaki dilim çıktısının üstüne yazılmaz: varsa sunucu çıktısı ayrı dosyaya yazılır ve onunla karşılaştırılır.
+# Depodaki dilim çıktısıyla karşılaştırılır, üstüne yazılmaz.
 if [ "$CC" = gcc ] && [ -f "$VERI/grup09.lcb" ] && ! grep -qs "süre:" "$SONUC/dilim_ozet.txt"; then
     DILIM=$SONUC/adaylar_grup09_s61.csv; DREF=()
-    [ -f "$DILIM" ] && { DREF=(--ref "$DILIM"); DILIM=$SONUC/adaylar_grup09_s61_sunucu.csv; }
+    [ -f ../sonuc/adaylar_grup09_s61.csv ] && DREF=(--ref ../sonuc/adaylar_grup09_s61.csv)
+    [ -f "$DILIM" ] && DILIM=$SONUC/adaylar_grup09_s61_tekrar.csv
     adim "gerçek dilim grup09.lcb (son strateji, p = P_fiz, bir kez)"
     python3 lcb.py "$VERI/grup09.lcb" | tee "$SONUC/dilim_ozet.txt"
     OMP_NUM_THREADS=$P_FIZ "$IKILI/taskloop" -i "$VERI/grup09.lcb" -o "$DILIM" ${DREF[@]+"${DREF[@]}"} 2>&1 \
