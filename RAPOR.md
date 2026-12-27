@@ -132,18 +132,18 @@ Paralel sürümün D kümesi çıktısı seri referansla yıldız yıldız karş
 |---|---|---|---|---|---|
 | 173322970 | 12,0291 | 15.142 | 9,62 | yok | Aletsel: anlar veri kenarında ve boşlukta |
 | 279056282 | 0,5394 | 3.959 | 8,95 | yok | Yıldız değişkenliği: 2,6 saatlik sürekli dalga |
-| 150437899 | 0,5065 | 5.097 | 8,60 | yok | |
+| 150437899 | 0,5065 | 5.097 | 8,60 | yok | Yıldız değişkenliği: 2,4 saatlik sürekli dalga |
 | 272086869 | 3,9840 | 12.681 | 8,45 | yok | Örten çift: V biçimli, faz 0,555 civarında ikinci düşüş |
-| 443891444 | 0,5996 | 825 | 8,27 | yok | |
+| 443891444 | 0,5996 | 825 | 8,27 | yok | Yıldız değişkenliği: 4,8 saatlik sürekli dalga |
 | 182938696 | 0,6230 | 218 | 8,04 | yok | Yıldız değişkenliği: 50-60 dakikalık salınımlar |
-| 1604040 | 12,0147 | 5.333 | 7,89 | yok | |
+| 1604040 | 12,0147 | 5.333 | 7,89 | yok | Aletsel: anlar veri kenarında ve boşlukta |
 | 265137967 | 0,8248 | 487 | 7,85 | yok | Belirsiz: sığ ve geniş düşüş, yıldız değişkenliği dışlanamıyor |
 | 179305059 | 0,6198 | 4.033 | 7,82 | yok | Yıldız değişkenliği: geniş ve yuvarlak düşüş |
 | 379951339 | 11,9016 | 4.617 | 7,66 | yok | Aletsel: anlar veri kenarında ve boşlukta |
 | 286156790 | 0,5812 | 6.961 | 7,63 | yok | Yıldız değişkenliği: 4,7 saatlik sürekli dalga |
-| 452895993 | 1,6691 | 7.392 | 7,36 | yok | |
+| 452895993 | 1,6691 | 7.392 | 7,36 | yok | Örten çift: net geçişler, gezegen için fazla büyük |
 | 382437417 | 11,8161 | 22.563 | 7,35 | yok | Aletsel: anlar veri kenarında ve boşlukta |
-| 350654712 | 1,0705 | 194 | 7,34 | yok | |
+| 350654712 | 1,0705 | 194 | 7,34 | yok | Belirsiz: çok sığ sinyal |
 | 261261490 | 3,5395 | 936 | 7,06 | yok | Gezegen adayı: 6 benzer geçiş, ikincil tutulma yok; ExoFOP'ta CTOI olarak kayıtlı |
 
 Dilimdeki 15 aday formla incelenmiştir (`inceleme/`). En dikkat çekici aday TIC 261261490'dır: altı geçişin derinlikleri benzerdir ve ikincil tutulma görülmemektedir. Aday yeni değildir; ExoFOP'ta çok yakın bir periyotla CTOI olarak kayıtlıdır. Programın bu adayı listeden bağımsız olarak bulması yöntemi desteklemektedir. TIC 272086869, V biçimi ve faz 0,555 civarındaki ikinci düşüş nedeniyle örten çift olarak değerlendirilmiştir. Diğer adayların çoğunda sinyal, yıldız değişkenliğinden ya da veri kenarlarından kaynaklanmaktadır.
@@ -172,7 +172,7 @@ katlama/tarama döngüsü değişiklikleri, İ2'deki LPT sıralaması ve `--lpt`
 **Yapay zekâ.**
 - Elanur Demircioğlu: Claude (Claude Code). Z2, Z3 ve İ4 kodunda hata ayıklama, OpenMP
   kavramlarının açıklanması, git komutları.
-- Rasha Muhammed Ali: Claude. Z1 ve Z4 kodu, Z4 strateji karşılaştırma betikleri, hata ayıklama ve git komutları.
+- Rasha Muhammed Ali: Claude. Z1 ve Z4 kodu, Z4 strateji karşılaştırma betikleri, inceleme formlarındaki ölçümler ve cevap taslakları, hata ayıklama ve git komutları.
 - Elif Duru Eken: Claude (Claude Code). İ1'deki yazmaçta toplama ve aralıklı tarama fikirleri, İ2–İ5 kodunun ve ölçüm betiklerinin (`i5_olcum.sh`, `sunucu_olcum.sh`, `--ic` seçeneği) taslakları, hata ayıklama, İ1–İ3 rapor paragraflarının taslakları, inceleme formlarındaki yorumların taslakları ve git komutları. Kodlar öğrenci tarafından incelenip uygulanmış; ölçüm ve doğruluk kontrolleri öğrenci tarafından yapılmıştır.
 
 ## 10. Kaynaklar ve teşekkür
