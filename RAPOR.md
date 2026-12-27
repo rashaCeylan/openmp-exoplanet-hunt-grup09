@@ -29,7 +29,7 @@ Bu çalışmada BLS ile geçiş araması OpenMP kullanılarak paralelleştirilmi
 
 **İ4 - Detrend'in paralelleştirilmesi.** Seri kodda pencere sınırları bir önceki noktadan devam eden iki işaretçiyle bulunmakta, sonlu değerler `m++` ile sıkıştırılmaktadır. Bu bağımlılıkları kaldırmak için sınırlar her noktada ikili aramayla bulunmuş, medyanlar paralel döngüde ara diziye yazılmış, sıkıştırma ardından seri yapılmıştır. `secim` diziyi yerinde değiştirdiğinden her thread kendi tamponunu kullanmaktadır. İkili arama p = 1'de küçük bir ek maliyet getirmektedir; seri paya etkisi Tablo 5'tedir. D kümesinin çıktısı seriyle bayt düzeyinde aynıdır.
 
-**İ5 - Thread bağlama.** [`OMP_PLACES=cores/threads`, `OMP_PROC_BIND=close/spread` ölçümleri ve yorumu.]
+**İ5 - Thread bağlama.** `OMP_PLACES=cores/threads` ve `OMP_PROC_BIND=close/spread` birleşimleri fiziksel ve mantıksal işlemci sayısında, G1, G2 ve G3'te ölçülmüştür (`sonuc/i5_olcumler.csv`). Tüm sonuçlar doğrudur; ayarlar arasında belirgin bir süre farkı görülmemiştir. Ölçümler WSL2 sanal makinesinde alındığından thread'ler sanal işlemcilere bağlanmakta, bunların fiziksel çekirdeklere dağıtımını Windows yapmaktadır. Aynı çekirdeğe ve ayrı çekirdeklere bağlanan iki thread'in eşit sürede çalışması bunu desteklemektedir. Bu nedenle sonuç, bağlamanın etkisiz olduğunu göstermez; çok soketli bir sunucuda fark beklenebilir.
 
 ## 3. Ölçüm ortamı
 
