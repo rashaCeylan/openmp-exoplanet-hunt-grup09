@@ -217,7 +217,7 @@ Girdilerin darboğazları farklı olduğundan (G1'de çok sayıda kısa yıldız
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| Rasha Muhammed Ali, 22\*\*\*010 | Z1, İ2, Z4 | |
+| Rasha Muhammed Ali, 22\*\*\*010 | Z1, Z4 | Grup sözcülüğü, depo yönetimi, inceleme formları (5 aday) |
 | Elanur Demircioğlu, 22\*\*\*354 | Z2, Z3, İ4, Z4 | Gerçek veri (grup09.lcb) indirme ve dilimin işlenmesi, Clang testi, inceleme formları (5 aday), Tablo 9, veri atıfları |
 | Elif Duru Eken, 23\*\*\*507 | İ1, İ2, İ3, İ5 | Sınıf provası (sentetik grup 09 dilimi), D kümesi doğrulama, inceleme formları (5 aday), Tablo 8 |
 
